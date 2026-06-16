@@ -5,7 +5,21 @@
   <title>原罪与算法 · 互联网如何贩卖你的欲望,以及你如何夺回隐私</title>
   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
   <meta name="description" content="一本中文 wiki:先拆解互联网商业如何把『七宗罪』工业化——用产品设计和算法放大人性弱点来攫取你的注意力与数据;再回到隐私自保,逐层堵住把你重新关联、追踪、画像的每一个泄漏点。" />
+  <meta name="keywords" content="七宗罪,互联网营销,暗黑模式,dark pattern,注意力经济,上瘾设计,监控资本主义,隐私保护,匿名,威胁模型,浏览器指纹,DNS泄漏,WebRTC,分仓,数据安全" />
+  <meta name="author" content="7feilee" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0" />
+  <meta name="theme-color" content="#15101f" />
+  <link rel="canonical" href="https://7feilee.github.io/seven-sins/" />
+  <!-- Open Graph / 社交分享 -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="原罪与算法" />
+  <meta property="og:title" content="原罪与算法 · 互联网如何贩卖你的欲望,以及你如何夺回隐私" />
+  <meta property="og:description" content="上半部:互联网如何把『七宗罪』工业化来收割你的注意力与数据;下半部:回到隐私自保,逐层堵住把你重新关联、追踪、画像的每一个泄漏点。" />
+  <meta property="og:url" content="https://7feilee.github.io/seven-sins/" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="原罪与算法 · 欲望 × 隐私" />
+  <meta name="twitter:description" content="互联网如何把七宗罪工业化来贩卖你的欲望,以及你如何夺回隐私与匿名。" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%98%88%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css" />
   <style>
@@ -96,7 +110,24 @@
         color: '#a39ab0',
         language: 'chinese'
       },
-      formatUpdated: '{YYYY}-{MM}-{DD}'
+      formatUpdated: '{YYYY}-{MM}-{DD}',
+      plugins: [
+        function pageFooter(hook, vm) {
+          hook.afterEach(function (html, next) {
+            var file = (vm.route && vm.route.file) || 'README.md';
+            var edit = 'https://github.com/7feilee/seven-sins/blob/main/' + encodeURI(file);
+            var footer =
+              '<hr style="margin-top:3rem;border:none;border-top:1px solid #f0e6ec"/>' +
+              '<footer style="color:#a39ab0;font-size:13.5px;line-height:1.9;padding-bottom:1rem">' +
+              '<p style="margin:.2rem 0">📝 <a href="' + edit + '" target="_blank" rel="noopener">在 GitHub 上编辑/纠错本页</a>' +
+              ' · <a href="#/术语表">术语表</a>' +
+              ' · <a href="#/">返回首页</a></p>' +
+              '<p style="margin:.2rem 0;color:#b9b1c4">《原罪与算法》· 用于安全意识与隐私防护教育 · 请在所在司法辖区法律框架内使用。</p>' +
+              '</footer>';
+            next(html + footer);
+          });
+        }
+      ]
     }
   </script>
   <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/docsify.min.js"></script>
